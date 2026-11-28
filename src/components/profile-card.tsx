@@ -18,7 +18,7 @@ function ProfileCard({
   profile: Profile
   isOwner?: boolean
   city: City
-  reviews: Review[]
+  reviews?: Review[]
 }) {
   return (
     <div className="md:col-span-1">
@@ -40,29 +40,31 @@ function ProfileCard({
                 {city.name}
               </span>
             </div>
-            <div className="flex items-center justify-center gap-2">
-              <div className="flex items-center gap-1">
-                <StarIcon className="fill-primary text-primary h-4 w-4" />
-                <span className="text-sm font-medium">
-                  {reviews && reviews.length > 0
-                    ? (reviews.reduce((sum, r) => (sum += r.rating), 0) / reviews.length)
-                        .toString()
-                        .slice(0, 4)
-                    : 0}
-                </span>
-              </div>
-              <p className="text-muted-foreground text-xs">
-                {reviews ? reviews.length : 0} reviews
-              </p>
-            </div>
 
             {isOwner && (
-              <div className="w-full flex justify-center items-center">
-                <ButtonGroup>
-                  <CreateItemDialog />
-                  <EditProfileDialog profile={profile} city={city} />
-                </ButtonGroup>
-              </div>
+              <>
+                <div className="flex items-center justify-center gap-2">
+                  <div className="flex items-center gap-1">
+                    <StarIcon className="fill-primary text-primary h-4 w-4" />
+                    <span className="text-sm font-medium">
+                      {reviews && reviews.length > 0
+                        ? (reviews.reduce((sum, r) => (sum += r.rating), 0) / reviews.length)
+                            .toString()
+                            .slice(0, 4)
+                        : 0}
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground text-xs">
+                    {reviews ? reviews.length : 0} reviews
+                  </p>
+                </div>
+                <div className="w-full flex justify-center items-center">
+                  <ButtonGroup>
+                    <CreateItemDialog />
+                    <EditProfileDialog profile={profile} city={city} />
+                  </ButtonGroup>
+                </div>
+              </>
             )}
           </div>
         </CardContent>

@@ -13,7 +13,6 @@ export default async function BorrowerRequestLayout({ children }: { children: Re
     where: { userId: session?.user.id },
     with: {
       city: true,
-      borrowerReviews: true,
     },
   })
   if (!profile || !session) return notFound()
@@ -24,19 +23,11 @@ export default async function BorrowerRequestLayout({ children }: { children: Re
       <div className="flex flex-col gap-8 lg:flex-row">
         {/* Mobile View */}
         <div className="mb-4 lg:hidden">
-          <ProfileCard
-            profile={profile}
-            city={profile.city as City}
-            reviews={profile.borrowerReviews}
-          />
+          <ProfileCard profile={profile} city={profile.city as City} />
         </div>
         {/* Desktop View */}
         <div className="hidden w-64 shrink-0 lg:block">
-          <ProfileCard
-            profile={profile}
-            city={profile.city as City}
-            reviews={profile.borrowerReviews}
-          />
+          <ProfileCard profile={profile} city={profile.city as City} />
         </div>
         {children}
       </div>
