@@ -7,6 +7,7 @@
   Create an account for the app for signing up with a full name, email and password. You will receive an OTP on the email. Please verify your email by entering the OTP in verify email page.
 - After that you will be asked to create a profile for the application. Remember this is a mandatory step. So please create it before you proceed further.
 - There is a very small catalogue in the deployed app version available in New Delhi, Amsterdam and Los Angeles. Other cities might return no items because no one has yet added any item in that city so you could be the first one. Please enter one of these locations (New Delhi, Amsterdam and Los Angeles) in search bar to see items. Even though the current catalogue is small, extensive testing can be performed by adding and finding items to rent.
+- Currently, update profile dialog requires pincode input to be filled again via searching in the geoapify address autocomplete. If you just want to update bio or profile pic and not re enter the pincode, the server rejects and says pincode is required. Current solution is just to re enter the same pincode and select the address if you do not want to change it. It is happening **due to geoapify autocomplete component** because **it is not auto selecting the current user pincode from autocomplete** when the edit profile dialog opens.
 
 ![Homepage](./screenshots/home.png)
 
